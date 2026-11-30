@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AK | FetchClass: Bulk Downloader for Google Classroom</title>
+
+    <link rel="preload" href="/assets/logo.svg" as="image" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/Outfit/Outfit-VariableFont_wght.woff2" crossorigin="anonymous" as="font" type="font/woff2" />
+
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="33x33">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+    <link rel="stylesheet" href="/css/style.min.css?v=1791012612594" id="main-theme-sheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/index.html" class="logo-link" aria-label="Aneeth Kumaar Home">
+          <div class="logo-item" data-src="/assets/logo.svg"></div>
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Toggle navigation"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/gallery.html" class="nav-item">Gallery</a></li>
+          <li><a href="/projects.html" class="nav-item">Projects</a></li>
+          <li><a href="/blog.html" class="nav-item">Blog</a></li>
+          <li>
+            <a
+              href="https://github.com/AKwasTaken"
+              class="nav-item"
+              target="_blank"
+              >Github</a
+            >
+          </li>
+          <li><a href="/contact.html" class="nav-item">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    
+    <div class="blog-content">
+        <div class="blog-header">
+            <h1 class="blog-heading">FetchClass: Bulk Downloader for Google Classroom</h1>
+            <span class="blog-creation-time">November 30, 2026</span>
+            <section class="project-links">
+              <span class="source-code"><a href="https://github.com/AKwasTaken/FetchClass" target="_blank" class="source-button">Source Code</a></span>  <span class="download-link"><a href="https://github.com/AKwasTaken/FetchClass/releases/latest" target="_blank" class="download-button">Download</a></span>
+            </section>
+          </div>
+
+        <div class="blog-body">
+            <p>A lightweight Manifest V3 browser extension built to remove the friction of downloading course materials from <strong>Google Classroom</strong>. Instead of clicking into every attachment, waiting for the full-screen preview overlay to load, and searching for the download icon, FetchClass injects native-like download buttons directly onto attachments and post headers.</p>
+<p>In a Post Page:
+<img src="/dist/projects/FetchClass/type2.png" alt="Type 2" style="mix-blend-mode: multiply; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 10px;" /></p>
+<p>In the Classroom Stream:
+<img src="/dist/projects/FetchClass/type1.png" alt="Type 1" style="mix-blend-mode: multiply;" /></p>
+<hr>
+<h2>Features</h2>
+<ul>
+<li><strong>Direct Card Downloads</strong>: Adds an instant download button onto every Google Drive attachment card across the Stream, Classwork, and post detail views.</li>
+<li><strong>Bulk Post Downloads</strong>: Places a <strong>Download All</strong> pill button on multi-file posts and assignments so you can grab every attachment at once without triggering pop-up blockers.</li>
+<li><strong>Multi-Account Safe</strong>: Automatically detects the active <code>authuser</code> index in your Classroom URL so downloads work even when you&#39;re signed into multiple Google accounts.</li>
+<li><strong>Configurable Queue Controls</strong>: Includes a toolbar popup to adjust the stagger delay between queued files and set a confirmation threshold for large batches, plus a built-in update checker.</li>
+</ul>
+<hr>
+<h2>How It Works</h2>
+<p>FetchClass runs cleanly across Chromium browsers (Chrome, Brave, Arc, Edge), WebKit (Orion), and Firefox using standard WebExtension APIs:</p>
+<ul>
+<li><strong>DOM Observation (<code>content.js</code>)</strong>: Watches Google Classroom&#39;s single-page interface with a scoped <code>MutationObserver</code> (pausing during its own DOM edits to avoid feedback loops) and extracts visible Drive file IDs.</li>
+<li><strong>Direct Export Endpoints</strong>: Rewrites preview URLs into direct <code>drive.usercontent.google.com</code> export links (<code>&amp;export=download&amp;confirm=t</code>), bypassing Drive&#39;s large-file virus-scan interstitial pages.</li>
+<li><strong>Background Download Queue (<code>background.js</code>)</strong>: Hands extracted URLs off to the browser&#39;s <code>downloads</code> API via a staggered async queue, avoiding per-site multi-download restrictions without opening extra tabs.</li>
+<li><strong>Event Isolation</strong>: Intercepts pointer and keyboard events on injected buttons so Classroom&#39;s internal <code>jsaction</code> handlers don&#39;t swallow clicks or accidentally expand cards.</li>
+</ul>
+<hr>
+<h2>Installation</h2>
+<h3>Firefox</h3>
+<p>Install directly from <a href="https://addons.mozilla.org/en-US/firefox/addon/fetchclass/">Firefox Add-ons (AMO)</a> (awaiting for approval), or load the release package manually via <code>about:debugging</code>.</p>
+<h3>Chromium &amp; WebKit (Chrome, Brave, Arc, Edge, Orion)</h3>
+<ol>
+<li><strong>Download</strong> the latest <code>FetchClass-vX.X.X.zip</code> from <a href="https://github.com/AKwasTaken/FetchClass/releases/latest">GitHub Releases</a> and extract it.</li>
+<li>Open your browser&#39;s extensions page (<code>chrome://extensions</code> or <code>orion://extensions</code>).</li>
+<li>Enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the extracted folder.</li>
+</ol>
+<h3>Video Tutorial</h3>
+<p>Watch this <a href="https://www.youtube.com/watch?v=dhaGRJvJAII">video</a> for a better understanding.</p>
+
+          <hr>
+        </div>
+    </div>
+
+
+    <div class="back-link">
+      <a href="/projects.html" class="back-link-anchor">
+        <span class="back-link-icon"></span>
+        <span class="back-link-text">Back to Projects</span>
+      </a>
+    </div>
+
+    
+
+    <footer class="site-footer">
+      <div class="footer-content">
+        <h1 class="footer-h1">Aneeth Kumaar</h1>
+        <p class="footer-p">
+          Made with HTML, CSS and JS, and a lot of frenzy googling. Feel free to
+          check out the source code of this project on my github profile. If you
+          wish to reference or reuse it, I'll be honoured, but please do
+          affiliate me.
+        </p>
+
+        <div class="footer-socials">
+          <a
+            href="https://github.com/AKwasTaken"
+            class="social-link"
+            target="_blank"
+            aria-label="GitHub"
+          >
+            <img
+              src="/assets/icons/socials/github.svg"
+              class="social-icon"
+              alt="GitHub"
+            />
+          </a>
+
+          <a
+            href="https://instagram.com/akcontinuum"
+            class="social-link"
+            target="_blank"
+            aria-label="Instagram"
+          >
+            <img
+              src="/assets/icons/socials/instagram.svg"
+              class="social-icon"
+              alt="Instagram"
+            />
+          </a>
+
+          <a
+            href="https://linkedin.com/in/aneeth-kumaar"
+            class="social-link"
+            target="_blank"
+            aria-label="LinkedIn"
+          >
+            <img
+              src="/assets/icons/socials/linkedin.svg"
+              class="social-icon"
+              alt="LinkedIn"
+            />
+          </a>
+
+          <a
+            href="https://www.youtube.com/@aneethkumaar"
+            class="social-link"
+            target="_blank"
+            aria-label="YouTube"
+          >
+            <img
+              src="/assets/icons/socials/youtube.svg"
+              class="social-icon"
+              alt="YouTube"
+            />
+          </a>
+
+          <a
+            href="https://www.fiverr.com/aneethkumaar"
+            class="social-link"
+            target="_blank"
+            aria-label="Fiverr"
+          >
+            <img
+              src="/assets/icons/socials/fiverr.svg"
+              class="social-icon"
+              alt="Fiverr"
+            />
+          </a>
+
+          <a
+            href="https://www.behance.net/aneethkumaar"
+            class="social-link"
+            target="_blank"
+            aria-label="Behance"
+          >
+            <img
+              src="/assets/icons/socials/behance.svg"
+              class="social-icon"
+              alt="Behance"
+            />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/js/nav_menu.js"></script>
+    <script src="/js/load_icons.js"></script>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+    
+    <script>
+      function renderMath() {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: '$$', right: '$$', display: true},
+            {left: '$', right: '$', display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    </script>
+  </body>
+</html>
