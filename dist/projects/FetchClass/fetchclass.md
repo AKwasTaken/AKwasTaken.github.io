@@ -1,5 +1,5 @@
 ---
-title: "FetchClass: Bulk Downloader for Google Classroom"
+title: "FetchClass"
 date: "2026-11-30"
 desc: "A lightweight browser extension that bypasses Google Classroom's PDF preview overlay so you can download individual files or entire posts in a single click."
 source: "https://github.com/AKwasTaken/FetchClass"
