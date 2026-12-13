@@ -1,0 +1,229 @@
+/* Companion styles for Distributed Coverage Hole Prevention Simulation */
+
+.sim-wrapper {
+  margin: 36px 0;
+  padding: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent-text), transparent 78%);
+  border-radius: 12px;
+  background-color: var(--accent-light);
+  text-align: left;
+  font-family: var(--font-primary);
+}
+
+.sim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sim-mode-group,
+.sim-preset-group,
+.sim-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sim-btn {
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--accent-main);
+  background-color: var(--background-color);
+  border: 1.5px solid color-mix(in srgb, var(--accent-main), transparent 65%);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.sim-btn:hover {
+  border-color: var(--accent-main);
+}
+
+.sim-btn.active {
+  background-color: var(--accent-main);
+  color: var(--background-color);
+  border-color: var(--accent-main);
+}
+
+.sim-btn-subtle {
+  font-size: 0.8rem;
+  padding: 5px 10px;
+}
+
+.sim-btn-accent {
+  background-color: var(--special-accent);
+  color: var(--accent-light);
+  border-color: var(--special-accent);
+  font-weight: 600;
+}
+
+.sim-btn-accent[aria-pressed="false"] {
+  background-color: transparent;
+  color: var(--special-accent);
+}
+
+.sim-canvas-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 340px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent-text), transparent 75%);
+  background-color: var(--background-color);
+}
+
+#sim-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#sim-canvas:active {
+  cursor: grabbing;
+}
+
+.sim-hud-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: color-mix(in srgb, var(--background-color) 86%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--accent-text);
+  pointer-events: none;
+}
+
+.sim-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sim-stat {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--background-color);
+  border: 1px solid color-mix(in srgb, var(--accent-text), transparent 82%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sim-stat-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-secondary);
+}
+
+.sim-stat-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-stat-value.is-danger {
+  color: var(--special-accent);
+}
+
+.sim-controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.sim-control-card {
+  padding: 14px;
+  border-radius: 8px;
+  background-color: var(--background-color);
+  border: 1px solid color-mix(in srgb, var(--accent-text), transparent 82%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blog-body .sim-control-card h3 {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--accent-main);
+}
+
+.sim-slider-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 0.82rem;
+  color: var(--accent-text);
+}
+
+.sim-slider-row output {
+  font-weight: 600;
+  color: var(--accent-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-slider-row input[type="range"] {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--special-accent);
+  cursor: pointer;
+}
+
+.sim-layers-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--accent-text), transparent 82%);
+}
+
+.sim-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--accent-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.sim-check input[type="checkbox"] {
+  accent-color: var(--special-accent);
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .sim-wrapper {
+    padding: 14px;
+  }
+
+  .sim-telemetry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sim-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
