@@ -429,6 +429,25 @@
       d.uStar = solveNCBF_QP(d, triangles);
     }
 
+    // Break degenerate 4-drone diamond deadlocks (Theorem 5 saddle point)
+    for (const tri of triangles) {
+      const rules = evaluateTriangleRules(tri.i, tri.j, tri.k);
+      const hTri = Math.max(...rules);
+      if (hTri < 0.005) {
+        const members = [tri.i, tri.j, tri.k];
+        for (const m of members) {
+          const dx = tri.v.x - m.x;
+          const dy = tri.v.y - m.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          // Nudge drones slightly toward the radical center + climb slightly
+          m.uNom[0] += (dx / dist) * 0.65;
+          m.uNom[1] += (dy / dist) * 0.65;
+          m.uNom[2] += 0.35; // slight altitude increase expands FOV radius R_i
+          m.uStar = solveNCBF_QP(m, triangles);
+        }
+      }
+    }
+
     // Integrate kinematics (Eq. 13 + external wind disturbance)
     for (const d of alive) {
       if (d.id === state.draggedDroneId) continue;
